@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Chancay Parraga Bryan Manuel" />
+  <meta name="description" content="CRUD de servicios de OficiosEC: gestión de servicios, tarifas y disponibilidad." />
+  <title>OficiosEC · CRUD Servicios</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .acciones-tabla {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+    }
+    #contenedor-tabla {
+      overflow-x: auto;
+    }
+    .radios {
+      display: flex;
+      gap: 1rem;
+    }
+    .checkboxes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+  </style>
+</head>
+
+<body>
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <h1>Gestión de Servicios</h1>
+    <p>
+      Módulo de administración de servicios de OficiosEC: tarifas y
+      disponibilidad de los profesionales registrados. Los datos se
+      guardan en el navegador (localStorage) bajo la clave propia de
+      este módulo.
+    </p>
+
+    <section>
+      <div class="barra-crud">
+        <input type="text" id="buscar" placeholder="Buscar servicio, profesional o categoría..." />
+        <button type="button" class="boton-principal" id="btnNuevo">Nuevo Servicio</button>
+        <span id="totalRegistros" style="color: var(--color-texto-suave); font-size: 0.9rem;">0 registros</span>
+      </div>
+
+      <div id="formulario" class="form-container">
+        <h2 id="tituloFormulario">Registrar Servicio</h2>
+        <form class="form-grid" id="formServicio" novalidate>
+          <input type="hidden" id="id" />
+
+          <div class="campo">
+            <label for="nombre">Nombre del servicio</label>
+            <input type="text" id="nombre" placeholder="Ej: Reparación de fugas" />
+            <small id="errorNombre" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label for="profesional">Profesional</label>
+            <input type="text" id="profesional" placeholder="Nombres y apellidos" />
+            <small id="errorProfesional" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label for="categoria">Categoría</label>
+            <select id="categoria">
+              <option value="">Seleccione</option>
+              <option value="Gasfitería">Gasfitería</option>
+              <option value="Electricidad">Electricidad</option>
+              <option value="Albañilería">Albañilería</option>
+              <option value="Limpieza">Limpieza</option>
+              <option value="Carpintería">Carpintería</option>
+              <option value="Pintura">Pintura</option>
+              <option value="Jardinería">Jardinería</option>
+              <option value="Mecánica">Mecánica</option>
+              <option value="Cerrajería">Cerrajería</option>
+            </select>
+            <small id="errorCategoria" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label for="tarifa">Tarifa (USD)</label>
+            <input type="number" id="tarifa" placeholder="Entre 1 y 500" />
+            <small id="errorTarifa" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label for="correo">Correo del profesional</label>
+            <input type="email" id="correo" placeholder="profesional@correo.com" />
+            <small id="errorCorreo" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label for="fecha">Fecha de disponibilidad</label>
+            <input type="date" id="fecha" />
+            <small id="errorFecha" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label>Disponibilidad (radio)</label>
+            <div class="radios">
+              <label><input type="radio" name="disponibilidad" value="Disponible" /> Disponible</label>
+              <label><input type="radio" name="disponibilidad" value="Ocupado" /> Ocupado</label>
+            </div>
+            <small id="errorDisponibilidad" class="error"></small>
+          </div>
+
+          <div class="campo">
+            <label>Cobertura (checkbox, mínimo 1)</label>
+            <div class="checkboxes">
+              <label><input type="checkbox" name="cobertura[]" value="Guayaquil" /> Guayaquil</label>
+              <label><input type="checkbox" name="cobertura[]" value="Durán" /> Durán</label>
+              <label><input type="checkbox" name="cobertura[]" value="Samborondón" /> Samborondón</label>
+              <label><input type="checkbox" name="cobertura[]" value="Daule" /> Daule</label>
+            </div>
+            <small id="errorCobertura" class="error"></small>
+          </div>
+
+          <div class="campo" style="grid-column: 1 / -1; display: flex; gap: 0.75rem;">
+            <button type="button" class="boton-principal" data-accion="guardar" id="btnGuardar">Guardar</button>
+            <button type="button" data-accion="cancelar" id="btnCancelar">Cancelar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section>
+      <h2>Servicios registrados</h2>
+      <div id="contenedor-tabla">
+        <table id="tablaServicios">
+          <thead>
+            <tr>
+              <th>Categoría</th>
+              <th>Servicio</th>
+              <th>Profesional</th>
+              <th>Tarifa</th>
+              <th>Correo</th>
+              <th>Fecha</th>
+              <th>Disponibilidad</th>
+              <th>Cobertura</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpoTabla">
+          </tbody>
+        </table>
+      </div>
+      <p id="sinRegistros" class="oculto" style="color: var(--color-texto-suave);">
+        No hay servicios registrados todavía. Pulse «Nuevo Servicio».
+      </p>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Chancay Parraga Bryan Manuel</span>
+    </div>
+  </footer>
+
+  <script src="js/crudServicios.js"></script>
+</body>
+</html>

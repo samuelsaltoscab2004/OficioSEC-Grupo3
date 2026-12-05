@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Gómez Suárez John Javier">
+  <title>OficiosEC - Galería de Trabajos</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    main {
+      max-width: 1150px;
+      margin: 0 auto;
+      padding: 2rem 1rem;
+    }
+
+    #carrusel-contenedor {
+      position: relative;
+      background: var(--color-superficie);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      overflow: hidden;
+      margin: 1.5rem 0 2.5rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .carrusel-slide {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 1.5rem;
+      align-items: center;
+      padding: 1.5rem;
+    }
+
+    .carrusel-slide img {
+      width: 100%;
+      height: 300px;
+      object-fit: cover;
+      border-radius: var(--radio);
+    }
+
+    .carrusel-controles {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.75rem 1.5rem;
+      background-color: #EEF2F6;
+      border-top: 1px solid var(--color-borde);
+    }
+
+    .btn-oficio {
+      background-color: var(--color-primario);
+      color: #FFFFFF;
+      border: none;
+      padding: 0.55rem 1rem;
+      border-radius: var(--radio);
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .btn-oficio:hover {
+      background-color: var(--color-primario-hover);
+    }
+
+    .filtros-galeria {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin: 1rem 0 1.5rem;
+    }
+
+    button[data-filtro].activo {
+      background-color: var(--color-acento);
+      font-weight: 600;
+    }
+
+    .galeria-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .galeria-grid .tarjeta-trabajo {
+      background: var(--color-superficie);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease;
+    }
+
+    .galeria-grid .tarjeta-trabajo:hover {
+      transform: translateY(-4px);
+    }
+
+    .galeria-grid .tarjeta-trabajo img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+
+    .tarjeta-cuerpo {
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      flex: 1;
+    }
+
+    .etiqueta-oficio {
+      align-self: flex-start;
+      background-color: var(--color-acento);
+      color: #FFFFFF;
+      font-size: 0.8rem;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+      font-weight: 600;
+    }
+
+    #modal-detalle {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      justify-content: center;
+      align-items: center;
+      padding: 1rem;
+      z-index: 1000;
+    }
+
+    #modal-detalle.abierto {
+      display: flex;
+    }
+
+    .modal-caja {
+      background: var(--color-superficie);
+      max-width: 520px;
+      width: 100%;
+      border-radius: var(--radio);
+      padding: 1.5rem;
+      border: 1px solid var(--color-borde);
+    }
+
+    @media (max-width: 768px) {
+      .carrusel-slide {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html" class="activo">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section>
+      <h1>Galería de Trabajos Realizados</h1>
+      <p style="color: #4B5563; margin-top: 0.4rem;">
+        Explora proyectos reales ejecutados por nuestros técnicos verificados en Guayaquil.
+      </p>
+
+      <div id="carrusel-contenedor" aria-label="Carrusel de trabajos destacados">
+        <article class="carrusel-slide" id="carrusel-slide">
+          <img id="carrusel-img" src="img/trabajo1.jpg" alt="Trabajo destacado">
+          <div>
+            <span class="etiqueta-oficio" id="carrusel-categoria">Gasfitería</span>
+            <h2 id="carrusel-titulo" style="margin: 0.6rem 0;">Instalación de tubería termofusión</h2>
+            <p id="carrusel-desc" style="color: #4B5563; margin-bottom: 0.8rem;">
+              Cambio completo de red de agua potable en vivienda de dos plantas.
+            </p>
+            <p><strong>Profesional:</strong> <span id="carrusel-prof">Carlos Mendoza</span></p>
+            <p><strong>Sector:</strong> <span id="carrusel-sector">Urdesa Central</span></p>
+          </div>
+        </article>
+
+        <div class="carrusel-controles">
+          <button type="button" class="btn-oficio" id="btn-prev">← Anterior</button>
+          <span id="carrusel-indicador" style="font-weight: 600; color: #1B3B5F;">1 / 4</span>
+          <button type="button" class="btn-oficio" id="btn-next">Siguiente →</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Catálogo Visual por Oficio</h2>
+      <div class="filtros-galeria" id="contenedor-filtros">
+        <button type="button" class="btn-oficio activo" data-filtro="Todos">Todos</button>
+        <button type="button" class="btn-oficio" data-filtro="Gasfitería">Gasfitería</button>
+        <button type="button" class="btn-oficio" data-filtro="Electricidad">Electricidad</button>
+        <button type="button" class="btn-oficio" data-filtro="Carpintería">Carpintería</button>
+        <button type="button" class="btn-oficio" data-filtro="Albañilería">Albañilería</button>
+      </div>
+
+      <div class="galeria-grid" id="grid-trabajos"></div>
+    </section>
+  </main>
+
+  <div id="modal-detalle" role="dialog" aria-modal="true">
+    <div class="modal-caja">
+      <h2 id="modal-titulo" style="margin-bottom: 0.5rem;"></h2>
+      <p id="modal-info" style="color: #4B5563; margin-bottom: 1rem;"></p>
+      <p id="modal-extra" style="margin-bottom: 1.2rem;"></p>
+      <button type="button" class="btn-oficio" id="btn-cerrar-modal">Cerrar</button>
+    </div>
+  </div>
+
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Gómez Suárez John Javier</span>
+    </div>
+  </footer>
+
+
+  <script src="js/galeria.js"></script>
+</body>
+</html>

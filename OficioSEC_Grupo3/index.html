@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Alvarado Vargas Jostin Paul">
+  <meta name="description" content="OficiosEC - Plataforma de Servicios de Oficios Locales en Guayaquil y Ecuador.">
+  <title>OficiosEC | Plataforma de Servicios de Oficios Locales</title>
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    #hero-oficios {
+      background: linear-gradient(135deg, var(--color-primario) 0%, #244E7D 100%);
+      color: #FFFFFF;
+      border-radius: var(--radio);
+      padding: 34px 28px;
+      margin-bottom: 26px;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    #hero-oficios p {
+      color: #E2E8F0;
+      font-size: 1.04rem;
+      margin: 12px 0 20px;
+    }
+
+    .hero-acciones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-estadisticas {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .caja-dato {
+      background-color: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: var(--radio);
+      padding: 14px;
+      text-align: center;
+    }
+
+    .caja-dato strong {
+      display: block;
+      font-size: 1.55rem;
+      color: #FDBA74;
+    }
+
+    #barra-herramientas {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    #filtros-oficios {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    button[data-oficio] {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--color-borde);
+      background-color: var(--color-superficie);
+      color: var(--color-texto);
+      font-family: var(--fuente-base);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    button[data-oficio]:hover,
+    button[data-oficio].filtro-activo {
+      background-color: var(--color-primario);
+      color: #FFFFFF;
+      border-color: var(--color-primario);
+    }
+
+    .controles-vista {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    #lista-profesionales {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 14px;
+    }
+
+    #lista-profesionales.vista-lista {
+      grid-template-columns: 1fr;
+    }
+
+    .tarjeta-oficio {
+      background-color: var(--color-superficie);
+      border: 1px solid var(--color-borde);
+      border-top: 4px solid var(--color-primario);
+      border-radius: var(--radio);
+      padding: 18px;
+      box-shadow: var(--sombra);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    body.modo-oscuro .tarjeta-oficio {
+      background-color: #1E293B;
+      border-color: #334155;
+      border-top-color: var(--color-acento);
+    }
+
+    .tarjeta-oficio .encabezado-tarjeta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .calificacion {
+      font-weight: 700;
+      color: var(--color-acento);
+      font-size: 0.92rem;
+    }
+
+    .detalle-contacto {
+      margin-top: 8px;
+      padding: 10px;
+      border-radius: 6px;
+      background-color: #F1F5F9;
+      font-size: 0.9rem;
+      display: none;
+    }
+
+    .detalle-contacto.visible {
+      display: block;
+    }
+
+    body.modo-oscuro .detalle-contacto {
+      background-color: #0F172A;
+      color: #E2E8F0;
+    }
+
+    .beneficios-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      margin-top: 26px;
+    }
+
+    .mensaje-vacio {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 26px;
+      border: 1px dashed var(--color-borde);
+      border-radius: var(--radio);
+      color: var(--color-texto-suave);
+      display: none;
+    }
+
+    @media (max-width: 960px) {
+      #hero-oficios {
+        grid-template-columns: 1fr;
+      }
+      #lista-profesionales,
+      .beneficios-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 620px) {
+      #lista-profesionales,
+      .beneficios-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section id="hero-oficios">
+      <div>
+        <span style="display: inline-block; background-color: #E67E22; color: #FFFFFF; padding: 4px 10px; border-radius: 999px; font-size: 0.82rem; font-weight: 700; margin-bottom: 10px;">
+          Guayaquil y alrededores &bull; Grupo 3
+        </span>
+        <h1>Encuentra profesionales de oficios locales verificados</h1>
+        <p>
+          Conectamos a hogares y negocios con gasfiteros, electricistas, albañiles y personal de limpieza
+          disponibles cerca de tu sector, con tarifas claras y reseñas reales.
+        </p>
+        <div class="hero-acciones">
+          <a href="#directorio-rapido" class="boton-acento">Explorar oficios</a>
+          <a href="crudProfesionales.html" class="boton-secundario">Gestionar Profesionales (CRUD)</a>
+        </div>
+      </div>
+
+      <div class="hero-estadisticas">
+        <div class="caja-dato">
+          <strong>6+</strong>
+          <span>Oficios locales</span>
+        </div>
+        <div class="caja-dato">
+          <strong>4.8/5</strong>
+          <span>Calificación promedio</span>
+        </div>
+        <div class="caja-dato">
+          <strong>24/7</strong>
+          <span>Atención de emergencias</span>
+        </div>
+        <div class="caja-dato">
+          <strong>100%</strong>
+          <span>Contacto directo</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="directorio-rapido" class="contenedor-tarjeta">
+      <div id="barra-herramientas">
+        <div>
+          <h2 style="margin-bottom: 4px;">Filtro rápido de oficios locales</h2>
+          <p id="contador-resultados" style="margin: 0; color: var(--color-texto-suave); font-size: 0.92rem;">
+            Mostrando 6 profesionales disponibles
+          </p>
+        </div>
+
+        <div class="controles-vista">
+          <button type="button" id="btnCambiarVista" class="boton-secundario">Cambiar a vista lista</button>
+          <button type="button" id="btnModoOscuro" class="boton-principal">Modo oscuro</button>
+        </div>
+      </div>
+
+      <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+        <div id="filtros-oficios" role="group" aria-label="Filtrar por oficio">
+          <button type="button" data-oficio="Todos" class="filtro-activo">Todos</button>
+          <button type="button" data-oficio="Gasfitería">Gasfitería</button>
+          <button type="button" data-oficio="Electricidad">Electricidad</button>
+          <button type="button" data-oficio="Albañilería">Albañilería</button>
+          <button type="button" data-oficio="Limpieza">Limpieza</button>
+        </div>
+
+        <div style="min-width: 240px; flex: 1; max-width: 320px;">
+          <input type="text" id="busquedaRapida" placeholder="Buscar por nombre o sector...">
+        </div>
+      </div>
+
+      <div id="lista-profesionales">
+        <article class="tarjeta-oficio" data-oficio="Gasfitería" data-sector="Norte de Guayaquil">
+          <div>
+            <div class="encabezado-tarjeta">
+              <span class="badge-oficio">Gasfitería</span>
+              <span class="calificacion">&#9733; 4.9 (42 reseñas)</span>
+            </div>
+            <h3 style="margin-top: 8px;">Carlos Mendoza</h3>
+            <p style="font-size: 0.92rem; color: var(--color-texto-suave);">Sector: Norte de Guayaquil (Alborada, Sauces)</p>
+            <p>Reparación de fugas, instalación de tuberías, bombas de presión y destape de cañerías.</p>
+          </div>
+          <div>
+            <p><strong>Tarifa base:</strong> $18.00 / hora</p>
+            <button type="button" class="boton-principal btn-ver-contacto" style="width: 100%;">Ver datos de contacto</button>
+            <div class="detalle-contacto">
+              <strong>Teléfono:</strong> 099-412-8831<br>
+              <strong>Horario:</strong> Lun–Dom (Emergencias 24h)
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta-oficio" data-oficio="Electricidad" data-sector="Centro">
+          <div>
+            <div class="encabezado-tarjeta">
+              <span class="badge-oficio">Electricidad</span>
+              <span class="calificacion">&#9733; 4.8 (35 reseñas)</span>
+            </div>
+            <h3 style="margin-top: 8px;">Andrea Zambrano</h3>
+            <p style="font-size: 0.92rem; color: var(--color-texto-suave);">Sector: Centro y Urdesa</p>
+            <p>Instalación de tableros eléctricos, cableado residencial, duchas eléctricas y diagnóstico de cortos.</p>
+          </div>
+          <div>
+            <p><strong>Tarifa base:</strong> $22.00 / hora</p>
+            <button type="button" class="boton-principal btn-ver-contacto" style="width: 100%;">Ver datos de contacto</button>
+            <div class="detalle-contacto">
+              <strong>Teléfono:</strong> 098-765-3012<br>
+              <strong>Horario:</strong> Lun–Sáb 08:00 a 19:00
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta-oficio" data-oficio="Albañilería" data-sector="Sur">
+          <div>
+            <div class="encabezado-tarjeta">
+              <span class="badge-oficio">Albañilería</span>
+              <span class="calificacion">&#9733; 4.7 (29 reseñas)</span>
+            </div>
+            <h3 style="margin-top: 8px;">Roberto Paredes</h3>
+            <p style="font-size: 0.92rem; color: var(--color-texto-suave);">Sector: Sur de Guayaquil</p>
+            <p>Remodelación de baños, colocación de cerámica, enlucido de paredes e impermeabilización de losas.</p>
+          </div>
+          <div>
+            <p><strong>Tarifa base:</strong> $25.00 / hora</p>
+            <button type="button" class="boton-principal btn-ver-contacto" style="width: 100%;">Ver datos de contacto</button>
+            <div class="detalle-contacto">
+              <strong>Teléfono:</strong> 096-331-9045<br>
+              <strong>Horario:</strong> Lun–Sáb 07:30 a 17:30
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta-oficio" data-oficio="Limpieza" data-sector="Samborondón">
+          <div>
+            <div class="encabezado-tarjeta">
+              <span class="badge-oficio">Limpieza</span>
+              <span class="calificacion">&#9733; 4.9 (51 reseñas)</span>
+            </div>
+            <h3 style="margin-top: 8px;">Lucía Vera</h3>
+            <p style="font-size: 0.92rem; color: var(--color-texto-suave);">Sector: Samborondón y Vía a la Costa</p>
+            <p>Limpieza profunda de departamentos, oficinas, lavado de muebles y desinfección post-obra.</p>
+          </div>
+          <div>
+            <p><strong>Tarifa base:</strong> $14.00 / hora</p>
+            <button type="button" class="boton-principal btn-ver-contacto" style="width: 100%;">Ver datos de contacto</button>
+            <div class="detalle-contacto">
+              <strong>Teléfono:</strong> 097-882-4410<br>
+              <strong>Horario:</strong> Lun–Sáb 08:00 a 18:00
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta-oficio" data-oficio="Electricidad" data-sector="Durán">
+          <div>
+            <div class="encabezado-tarjeta">
+              <span class="badge-oficio">Electricidad</span>
+              <span class="calificacion">&#9733; 4.6 (18 reseñas)</span>
+            </div>
+            <h3 style="margin-top: 8px;">Miguel Cedeño</h3>
+            <p style="font-size: 0.92rem; color: var(--color-texto-suave);">Sector: Durán y Norte de Guayaquil</p>
+            <p>Mantenimiento de aires acondicionados, circuitos 220V, reflectores LED y puesta a tierra.</p>
+          </div>
+          <div>
+            <p><strong>Tarifa base:</strong> $20.00 / hora</p>
+            <button type="button" class="boton-principal btn-ver-contacto" style="width: 100%;">Ver datos de contacto</button>
+            <div class="detalle-contacto">
+              <strong>Teléfono:</strong> 099-114-5620<br>
+              <strong>Horario:</strong> Lun–Dom 08:00 a 20:00
+            </div>
+          </div>
+        </article>
+
+        <article class="tarjeta-oficio" data-oficio="Gasfitería" data-sector="Daule">
+          <div>
+            <div class="encabezado-tarjeta">
+              <span class="badge-oficio">Gasfitería</span>
+              <span class="calificacion">&#9733; 4.8 (24 reseñas)</span>
+            </div>
+            <h3 style="margin-top: 8px;">Fernando Morales</h3>
+            <p style="font-size: 0.92rem; color: var(--color-texto-suave);">Sector: Daule y La Aurora</p>
+            <p>Instalación de calefones, grifería moderna, cisternas y detección de filtraciones sin romper paredes.</p>
+          </div>
+          <div>
+            <p><strong>Tarifa base:</strong> $19.50 / hora</p>
+            <button type="button" class="boton-principal btn-ver-contacto" style="width: 100%;">Ver datos de contacto</button>
+            <div class="detalle-contacto">
+              <strong>Teléfono:</strong> 098-520-7719<br>
+              <strong>Horario:</strong> Lun–Sáb 08:00 a 19:00
+            </div>
+          </div>
+        </article>
+
+        <div id="mensajeVacio" class="mensaje-vacio">
+          No se encontraron profesionales que coincidan con el filtro seleccionado.
+        </div>
+      </div>
+    </section>
+
+    <section class="beneficios-grid" aria-label="Ventajas de OficiosEC">
+      <article class="contenedor-tarjeta">
+        <h3>Búsqueda por oficio y sector</h3>
+        <p>Filtra rápidamente según el servicio que necesitas y la zona de atención más cercana a tu domicilio.</p>
+      </article>
+      <article class="contenedor-tarjeta">
+        <h3>Perfiles transparentes</h3>
+        <p>Consulta tarifas referenciales por hora, modalidad de atención y servicios adicionales incluidos.</p>
+      </article>
+      <article class="contenedor-tarjeta">
+        <h3>Gestión en tiempo real</h3>
+        <p>Registra, actualiza y consulta perfiles de trabajadores locales desde nuestro módulo CRUD interactivo.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Alvarado Vargas Jostin Paul</span>
+    </div>
+  </footer>
+
+
+  <script src="js/index.js"></script>
+</body>
+</html>

@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="author" content="Chancay Parraga Bryan Manuel" />
+  <meta name="description" content="Catálogo de oficios de OficiosEC: busque y filtre servicios por categoría." />
+  <title>OficiosEC · Servicios</title>
+
+  <link rel="stylesheet" href="css/styles.css" />
+
+  <style>
+    .filtros {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+    #cabecera-servicios {
+      background-color: var(--color-superficie);
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      padding: 1.25rem;
+    }
+    .oculto { display: none; }
+  </style>
+</head>
+
+<body>
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html" class="activo">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="pagina">
+    <section id="cabecera-servicios">
+      <h1>Servicios de Oficios Locales</h1>
+      <p>
+        Explore el catálogo de profesionales por tipo de oficio. Use los
+        filtros por categoría y abra los detalles de cada tarjeta para
+        conocer la descripción del servicio, la tarifa referencial y la
+        zona de cobertura.
+      </p>
+      <p id="contarResultados" style="margin: 0.5rem 0 0; font-weight: 600;">
+        9 servicios disponibles
+      </p>
+      <div class="filtros" id="filtros" role="toolbar" aria-label="Filtro por categoría">
+        <button type="button" data-filtro="todos" class="seleccionado">Todos</button>
+        <button type="button" data-filtro="gasfiteria">Gasfitería</button>
+        <button type="button" data-filtro="electricidad">Electricidad</button>
+        <button type="button" data-filtro="albanileria">Albañilería</button>
+        <button type="button" data-filtro="limpieza">Limpieza</button>
+        <button type="button" data-filtro="carpinteria">Carpintería</button>
+        <button type="button" data-filtro="pintura">Pintura</button>
+        <button type="button" data-filtro="jardineria">Jardinería</button>
+        <button type="button" data-filtro="mecanica">Mecánica</button>
+        <button type="button" data-filtro="cerrajeria">Cerrajería</button>
+      </div>
+    </section>
+
+    <section id="contenedor-catalogo" aria-live="polite">
+      <!-- Tarjeta 1 -->
+      <article class="tarjeta" data-categoria="gasfiteria">
+        <img src="img/gasfiteria.png" alt="Fotografía de Carlos Rivadeneira, gasfitero reparando tuberías bajo el lavadero de una cocina" />
+        <h3>Instalación y reparación de tuberías</h3>
+        <span class="tarjeta-categoria">Gasfitería</span>
+        <p><strong>Carlos Rivadeneira</strong> · Durán</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Cambio de tuberías, reparación de fugas, instalación de calentadores y cisternas. Llega con sus herramientas listas para dejar el agua funcionando el mismo día, ya sea una fuga inesperada o una renovación completa de las instalaciones del hogar.</p>
+          <p>Tarifa referencial: <strong>$12,00</strong> por visita</p>
+          <p>Cobertura: Durán y sur de Guayaquil</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="electricidad">
+        <img src="img/electricidad.png" alt="Fotografía de María Jaramillo, electricista midiendo un tablero eléctrico con multímetro" />
+        <h3>Instalaciones eléctricas residenciales</h3>
+        <span class="tarjeta-categoria">Electricidad</span>
+        <p><strong>María Jaramillo</strong> · Guayaquil</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Tableros, tomacorrientes, iluminación y revisión de circuitos con certificado. Ideal para casas que necesitan renovar su instalación o resolver fallas recurrentes: revisa el circuito completo, corrige la causa y entrega todo funcionando y documentado.</p>
+          <p>Tarifa referencial: <strong>$15,00</strong> por hora</p>
+          <p>Cobertura: Guayaquil urbano</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="albanileria">
+        <img src="img/albanileria.png" alt="Fotografía de Jorge Piguave, albañil colocando mortero sobre bloques en obra" />
+        <h3>Construcción y acabados</h3>
+        <span class="tarjeta-categoria">Albañilería</span>
+        <p><strong>Jorge Piguave</strong> · Daule</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Levantamiento de muros, pisos, porcelanatos y acabados en general. Acepta desde reparaciones puntuales de una pared hasta el acabado completo de una vivienda: nivelado, rejuntado y detalles entregados limpios y listos para habitar.</p>
+          <p>Tarifa referencial: <strong>$20,00</strong> por m²</p>
+          <p>Cobertura: Daule y zona rural aledaña</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="limpieza">
+        <img src="img/limpieza.png" alt="Fotografía de Rosa Cárdenas, técnica de limpieza con guantes y paño sobre una superficie de vidrio" />
+        <h3>Limpieza de hogares y oficinas</h3>
+        <span class="tarjeta-categoria">Limpieza</span>
+        <p><strong>Rosa Cárdenas</strong> · Samborondón</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Limpieza profunda, desinfección y mantenimiento quincenal de espacios. Trabaja con insumos propios y un orden de tareas pensado para que la casa u oficina quede impecable y con olor a limpio, sin que tengas que supervisar nada.</p>
+          <p>Tarifa referencial: <strong>$35,00</strong> por jornada</p>
+          <p>Cobertura: Samborondón y vía a la costa</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="carpinteria">
+        <img src="img/carpinteria.png" alt="Fotografía de Luis Zambrano, carpintero lijando madera en su taller" />
+        <h3>Muebles a medida y reparación</h3>
+        <span class="tarjeta-categoria">Carpintería</span>
+        <p><strong>Luis Zambrano</strong> · Milagro</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Closets, cocinas integrales, puertas y restauración de muebles de madera. Escucha qué necesitas, toma medidas en tu casa y construye la pieza exacta que encaja en ese espacio que ningún mueble de tienda resuelve.</p>
+          <p>Tarifa referencial: <strong>$18,00</strong> por hora</p>
+          <p>Cobertura: Milagro y cantones vecinos</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="pintura">
+        <img src="img/pintura.png" alt="Fotografía de Ana Villamar, pintora aplicando pintura con rodillo sobre una pared interior" />
+        <h3>Pintura interior y exterior</h3>
+        <span class="tarjeta-categoria">Pintura</span>
+        <p><strong>Ana Villamar</strong> · Guayaquil</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Esmaltes, impermeabilizantes y decoración de interiores con acabado fino. Protege paredes contra la humedad del clima costero y renueva ambientes enteros con manos parejas, protegiendo piso y muebles antes de empezar.</p>
+          <p>Tarifa referencial: <strong>$2,50</strong> por m²</p>
+          <p>Cobertura: Guayaquil y Durán</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="jardineria">
+        <img src="img/jardineria.png" alt="Fotografía de Pedro Solórzano, jardinero podando plantas con tijeras de corte" />
+        <h3>Jardinería y poda</h3>
+        <span class="tarjeta-categoria">Jardinería</span>
+        <p><strong>Pedro Solórzano</strong> · Playas</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Poda de árboles, césped, diseño de jardines y riego tecnificado. Se encarga de que el jardín luzca cuidado durante todo el año: poda lo que estorba, siembra lo que falta y deja el sistema de riego calibrado para ahorrar agua.</p>
+          <p>Tarifa referencial: <strong>$25,00</strong> por jornada</p>
+          <p>Cobertura: Playas y Salinas</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="mecanica">
+        <img src="img/mecanica.png" alt="Fotografía de Marco Tuárez, mecánico automotriz trabajando con llave en taller" />
+        <h3>Mecánica automotriz a domicilio</h3>
+        <span class="tarjeta-categoria">Mecánica</span>
+        <p><strong>Marco Tuárez</strong> · Guayaquil</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Mantenimiento preventivo, frenos, suspensión y diagnóstico electrónico. Se acerca a donde esté tu auto y explica en palabras claras qué tiene, qué hace y cuánto cuesta antes de tocar un tornillo: sin letra chica ni sorpresas al final.</p>
+          <p>Tarifa referencial: <strong>$30,00</strong> por servicio</p>
+          <p>Cobertura: Guayaquil norte y centro</p>
+        </div>
+      </article>
+
+      <article class="tarjeta" data-categoria="cerrajeria">
+        <img src="img/cerrajeria.png" alt="Fotografía de Diana Mendoza, cerrajera trabajando una cerradura metálica con herramientas" />
+        <h3>Cerrajería y chapas de seguridad</h3>
+        <span class="tarjeta-categoria">Cerrajería</span>
+        <p><strong>Diana Mendoza</strong> · Durán</p>
+        <button type="button" class="boton-principal btn-detalle">Ver detalles</button>
+        <div class="detalles">
+          <p>Apertura de puertas, instalación de chapas y duplicado de llaves codificadas. Resuelve urgencias como quedar fuera de casa sin forzar la puerta y refuerza la seguridad de tu hogar con chapas adecuadas a cada tipo de puerta.</p>
+          <p>Tarifa referencial: <strong>$10,00</strong> por visita</p>
+          <p>Cobertura: Durán y Guayaquil</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Chancay Parraga Bryan Manuel</span>
+    </div>
+  </footer>
+
+
+  <script src="js/servicios.js"></script>
+</body>
+</html>

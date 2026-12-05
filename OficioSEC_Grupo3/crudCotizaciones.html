@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Vargas Arteaga Elkin Luis">
+  <title>Gestión de Cotizaciones | OficiosEC</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .encabezado-crud {
+      background-color: var(--color-superficie);
+      border-left: 6px solid var(--color-primario);
+      border-radius: var(--radio);
+      padding: 22px;
+      margin-bottom: 22px;
+    }
+
+    .encabezado-crud p {
+      color: var(--color-texto-suave);
+      margin-top: 6px;
+    }
+
+    #panel-formulario.oculto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html" class="activo">CRUD Cotizaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="encabezado-crud">
+      <h1>Gestión de Cotizaciones y Presupuestos</h1>
+      <p style="font-weight: 500;">
+        Registra, busca, edita o elimina cotizaciones de servicios técnicos y presupuestos estimados.
+      </p>
+    </section>
+
+    <section class="tarjeta" aria-label="Administración de cotizaciones">
+      <div class="barra-acciones">
+        <button type="button" id="btn-toggle-form" class="btn btn-acento">
+          + Nueva cotización
+        </button>
+
+        <input
+          type="text"
+          id="buscar"
+          class="campo-buscar"
+          placeholder="Buscar por cliente, oficio o correo..."
+          aria-label="Buscar cotizaciones"
+        >
+      </div>
+
+      <p id="mensaje-estado" class="mensaje-estado" aria-live="polite"></p>
+
+      <div id="panel-formulario" class="oculto">
+        <form id="form-cotizacion" class="form-grid" novalidate>
+          <div class="grupo-campo">
+            <label for="cliente">Nombre del cliente</label>
+            <input type="text" id="cliente" name="cliente" placeholder="Ej. Carlos Mendoza">
+            <small class="error" id="error-cliente"></small>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="correo">Correo electrónico</label>
+            <input type="email" id="correo" name="correo" placeholder="Ej. carlos@correo.com">
+            <small class="error" id="error-correo"></small>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="oficio">Tipo de oficio</label>
+            <select id="oficio" name="oficio">
+              <option value="">Selecciona un oficio</option>
+              <option value="Gasfitería">Gasfitería</option>
+              <option value="Electricidad">Electricidad</option>
+              <option value="Albañilería">Albañilería</option>
+              <option value="Limpieza">Limpieza</option>
+            </select>
+            <small class="error" id="error-oficio"></small>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="presupuesto">Presupuesto estimado (USD $)</label>
+            <input type="number" id="presupuesto" name="presupuesto" step="0.01" placeholder="Ej. 85.00">
+            <small class="error" id="error-presupuesto"></small>
+          </div>
+
+          <div class="grupo-campo">
+            <label for="fecha">Fecha estimada del trabajo</label>
+            <input type="date" id="fecha" name="fecha">
+            <small class="error" id="error-fecha"></small>
+          </div>
+
+          <div class="grupo-campo">
+            <label>Prioridad de atención</label>
+            <div class="opciones-inline">
+              <label><input type="radio" name="prioridad" value="Normal"> Normal</label>
+              <label><input type="radio" name="prioridad" value="Urgente"> Urgente</label>
+            </div>
+            <small class="error" id="error-prioridad"></small>
+          </div>
+
+          <div class="grupo-campo">
+            <label>Incluye en el presupuesto</label>
+            <div class="opciones-inline">
+              <label><input type="checkbox" name="incluye" value="Materiales"> Materiales</label>
+              <label><input type="checkbox" name="incluye" value="Mano de obra"> Mano de obra</label>
+              <label><input type="checkbox" name="incluye" value="Garantía"> Garantía</label>
+            </div>
+            <small class="error" id="error-incluye"></small>
+          </div>
+
+          <div class="acciones-formulario">
+            <button type="submit" id="btn-guardar" class="btn">Guardar cotización</button>
+            <button type="button" id="btn-cancelar" class="btn btn-acento">Cancelar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="tabla-contenedor">
+        <table>
+          <thead>
+            <tr>
+              <th>Cliente</th>
+              <th>Correo</th>
+              <th>Oficio</th>
+              <th>Presupuesto</th>
+              <th>Fecha</th>
+              <th>Prioridad</th>
+              <th>Incluye</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="cuerpo-tabla-cotizaciones"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Vargas Arteaga Elkin Luis</span>
+    </div>
+  </footer>
+
+  <script src="js/crudCotizaciones.js"></script>
+</body>
+</html>

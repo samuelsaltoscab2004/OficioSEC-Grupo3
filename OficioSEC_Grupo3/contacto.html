@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Vargas Arteaga Elkin Luis">
+  <title>Contacto y Cobertura | OficiosEC</title>
+
+  <link rel="stylesheet" href="css/styles.css">
+
+  <style>
+    .encabezado-seccion {
+      background-color: var(--color-superficie);
+      border-left: 6px solid var(--color-acento);
+      border-radius: var(--radio);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .encabezado-seccion p {
+      color: var(--color-texto-suave);
+      margin-top: 8px;
+    }
+
+    .controles-filtro {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .grid-sectores {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .tarjeta-sector {
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      padding: 16px;
+      background-color: var(--color-fondo);
+    }
+
+    .tarjeta-sector h3 {
+      font-size: 1.1rem;
+      color: var(--color-primario);
+      margin-bottom: 6px;
+    }
+
+    .etiqueta-zona {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background-color: var(--color-primario);
+      color: var(--color-superficie);
+      margin-bottom: 8px;
+    }
+
+    .canales-lista {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 12px;
+    }
+
+    .canal-item {
+      border: 1px solid var(--color-borde);
+      border-radius: var(--radio);
+      padding: 16px;
+    }
+
+    .detalle-canal {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--color-borde);
+      color: var(--color-texto-suave);
+      font-size: 0.95rem;
+    }
+
+    .oculto {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="contacto.html" class="activo">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <section class="encabezado-seccion" id="aviso-principal">
+      <h1>Cobertura por Sectores y Canales de Contacto</h1>
+      <!-- 3. CSS en línea -->
+      <p style="font-weight: 500;">
+        Consulta la disponibilidad de profesionales de oficios en tu sector y comunícate con nuestro equipo de atención.
+      </p>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-cobertura">
+      <h2 id="titulo-cobertura">Cobertura por Sectores</h2>
+      <p style="color: var(--color-texto-suave); margin-bottom: 14px;">
+        Filtra las zonas de atención para verificar qué oficios tienen mayor disponibilidad:
+      </p>
+
+      <div class="controles-filtro" id="botones-sector">
+        <button type="button" class="btn btn-acento" data-zona="todos">Todos los sectores</button>
+        <button type="button" class="btn" data-zona="Norte">Zona Norte</button>
+        <button type="button" class="btn" data-zona="Centro">Zona Centro</button>
+        <button type="button" class="btn" data-zona="Sur">Zona Sur</button>
+      </div>
+
+      <div class="grid-sectores" id="lista-sectores">
+        <article class="tarjeta-sector" data-zona="Norte">
+          <span class="etiqueta-zona">Norte</span>
+          <h3>Martha de Roldós y Alborada</h3>
+          <p>Gasfitería, electricidad residencial, instalaciones sanitarias y mantenimiento general.</p>
+        </article>
+
+        <article class="tarjeta-sector" data-zona="Norte">
+          <span class="etiqueta-zona">Norte</span>
+          <h3>Kennedy y Garzota</h3>
+          <p>Técnicos eléctricos, limpieza profunda de hogares/oficinas y reparaciones rápidas.</p>
+        </article>
+
+        <article class="tarjeta-sector" data-zona="Centro">
+          <span class="etiqueta-zona">Centro</span>
+          <h3>Centro Histórico y Urdesa</h3>
+          <p>Albañilería, acabados, pintura, gasfitería y revisión de sistemas eléctricos.</p>
+        </article>
+
+        <article class="tarjeta-sector" data-zona="Sur">
+          <span class="etiqueta-zona">Sur</span>
+          <h3>Pradera y Suburbio</h3>
+          <p>Albañilería, soldadura ligera, plomería, cerrajería y servicios de limpieza.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="titulo-canales">
+      <h2 id="titulo-canales">Canales de Contacto</h2>
+      <p style="color: var(--color-texto-suave); margin-bottom: 14px;">
+        Haz clic en cada canal para ver horarios de atención y datos directos:
+      </p>
+
+      <div class="canales-lista">
+        <div class="canal-item">
+          <h3>Atención Telefónica y WhatsApp</h3>
+          <button type="button" class="btn btn-acento toggle-canal" data-objetivo="detalle-telefono">
+            Ver información
+          </button>
+          <div class="detalle-canal oculto" id="detalle-telefono">
+            <p><strong>Teléfono / WhatsApp:</strong> +593 99 000 1234</p>
+            <p><strong>Horario:</strong> Lunes a sábado, 08:00 a 19:00</p>
+          </div>
+        </div>
+
+        <div class="canal-item">
+          <h3>Correo de Soporte y Cotizaciones</h3>
+          <button type="button" class="btn btn-acento toggle-canal" data-objetivo="detalle-correo">
+            Ver información
+          </button>
+          <div class="detalle-canal oculto" id="detalle-correo">
+            <p><strong>Correo:</strong> soporte@oficiosec.ec</p>
+            <p><strong>Tiempo de respuesta:</strong> Menos de 24 horas hábiles</p>
+          </div>
+        </div>
+
+        <div class="canal-item">
+          <h3>Oficina de Coordinación</h3>
+          <button type="button" class="btn btn-acento toggle-canal" data-objetivo="detalle-oficina">
+            Ver información
+          </button>
+          <div class="detalle-canal oculto" id="detalle-oficina">
+            <p><strong>Dirección:</strong> Av. principal de atención al usuario, Guayaquil</p>
+            <p><strong>Atención presencial:</strong> Previa cita registrada en la plataforma</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Vargas Arteaga Elkin Luis</span>
+    </div>
+  </footer>
+  <script src="js/contacto.js"></script>
+</body>
+</html>
