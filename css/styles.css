@@ -580,3 +580,207 @@ body.modo-oscuro table.tabla-datos tbody tr:hover {
     font-size: 1.6rem;
   }
 }
+
+/* ================================================================
+   MÓDULO SERVICIOS Y CRUD SERVICIOS — Autor: Chancay Parraga Bryan Manuel
+   Reglas de servicios.html y crudServicios.html. Los selectores van
+   acotados a los IDs/clases exclusivos de este módulo para no alterar
+   el resto de páginas del grupo (.tarjeta y [data-filtro] también se
+   usan en otros módulos).
+   ================================================================ */
+
+/* --- Contenedor central del módulo (solo estas dos páginas usan .pagina) --- */
+.pagina {
+  max-width: 1100px;
+  padding: 1.5rem 1rem 3rem;
+}
+
+/* Utilitaria de ocultamiento usada por el JS de los CRUD. Es la misma
+   declaración que ya definen internamente contacto.html y
+   crudCotizaciones.html, por lo que no cambia su comportamiento. */
+.oculto {
+  display: none;
+}
+
+/* ============ servicios.html: catálogo de oficios ============ */
+
+/* Selector de ID: cuadrícula del catálogo (maquetación Grid) */
+#contenedor-catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+/* Contador de resultados del filtro */
+#contarResultados {
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+/* Tarjeta del catálogo: acotada a #contenedor-catalogo porque .tarjeta
+   también es la caja genérica de contacto.html y crudCotizaciones.html.
+   margin-bottom: 0 evita doble espaciado (el gap de la grid ya separa). */
+#contenedor-catalogo .tarjeta {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-bottom: 0;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+#contenedor-catalogo .tarjeta:hover {
+  box-shadow: 0 10px 22px rgba(27, 59, 95, 0.18);
+  transform: translateY(-4px);
+}
+
+/* CORRECCIÓN DE ESPECIFICIDAD: cuando el filtro descarta una tarjeta, el JS
+   le pone .oculto, pero la regla de arriba (#contenedor-catalogo .tarjeta)
+   lleva ID (especificidad 1,1,0) y su display:flex ganaba siempre al
+   .oculto genérico (0,1,0), así que las tarjetas nunca se ocultaban.
+   Esta regla (1,2,0) restablece display:none SOLO en las tarjetas del
+   catálogo, sin alterar el .oculto que usan las demás páginas del grupo. */
+#contenedor-catalogo .tarjeta.oculto {
+  display: none;
+}
+
+/* Fotos 4:5 uniformes: object-fit cover mantiene el encuadre sin
+   deformar la imagen */
+#contenedor-catalogo .tarjeta img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: calc(var(--radio) - 2px);
+  display: block;
+}
+
+/* Selector descendente: detalles ocultos por defecto; el JS alterna
+   la clase .abierto para mostrarlos */
+#contenedor-catalogo .tarjeta .detalles {
+  display: none;
+  border-top: 1px dashed var(--color-borde);
+  padding-top: 0.6rem;
+  color: var(--color-texto-suave);
+  font-size: 0.9rem;
+}
+
+#contenedor-catalogo .tarjeta .detalles.abierto {
+  display: block;
+}
+
+/* Etiqueta de categoría en píldora (clase exclusiva del catálogo);
+   align-self evita que la píldora se estire en la columna flex */
+.tarjeta-categoria {
+  display: inline-block;
+  align-self: flex-start;
+  font-size: 0.75rem;
+  background-color: var(--color-acento);
+  color: #FFFFFF;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+}
+
+/* Selector de atributo: botones de filtro por categoría. Acotados a
+   #filtros para no afectar los [data-filtro] de galeria.html. */
+#filtros button[data-filtro] {
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  color: var(--color-texto);
+  padding: 0.45rem 0.9rem;
+  border-radius: var(--radio);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 0.95rem;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+#filtros button[data-filtro]:hover {
+  border-color: var(--color-acento);
+}
+
+#filtros button[data-filtro].seleccionado {
+  background-color: var(--color-acento);
+  border-color: var(--color-acento);
+  color: #FFFFFF;
+}
+
+/* Accesibilidad: quien pide reducir el movimiento no ve la elevación */
+@media (prefers-reduced-motion: reduce) {
+  #contenedor-catalogo .tarjeta {
+    transition: none;
+    transform: none;
+  }
+  #contenedor-catalogo .tarjeta:hover {
+    transform: none;
+  }
+}
+
+/* ============ crudServicios.html: barra, formulario y botones ============ */
+
+/* Barra del CRUD: buscador + botón nuevo + contador (Flexbox) */
+.barra-crud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+/* Formulario desplegable: oculto al inicio; el JS alterna .visible */
+.form-container {
+  display: none;
+  background-color: var(--color-superficie);
+  border: 1px solid var(--color-borde);
+  border-radius: var(--radio);
+  padding: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.form-container.visible {
+  display: block;
+}
+
+/* Etiquetas de cada campo del formulario */
+.campo label {
+  display: block;
+  margin-bottom: 0.25rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+/* Selector de atributo: acciones del formulario (exclusivas del módulo).
+   Guardar = verde éxito; Cancelar = azul primario (paleta oficial). */
+button[data-accion="guardar"] {
+  background-color: var(--color-exito);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radio);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+button[data-accion="cancelar"] {
+  background-color: var(--color-primario);
+  color: #FFFFFF;
+  border: none;
+  padding: 0.55rem 1.2rem;
+  border-radius: var(--radio);
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+/* ============ Responsive del módulo (móvil) ============ */
+@media (max-width: 640px) {
+  .barra-crud {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  /* el buscador estirado a lo ancho no debe desbordar */
+  .barra-crud #buscar {
+    max-width: none;
+  }
+}
