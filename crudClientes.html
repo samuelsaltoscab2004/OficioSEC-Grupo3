@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ricardo Antonio Vera Moreira">
+  <title>Gestión de clientes | OficiosEC</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    #formulario:not([hidden]) { margin-top: 1rem; }
+    #formulario .ancho-completo { grid-column: 1 / -1; }
+    .oficiosec .tabla table { min-width: 46rem; }
+  </style>
+  <script src="js/crudClientes.js" defer></script>
+</head>
+<body class="oficiosec">
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="nosotros.html">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+          <li><a href="crudClientes.html" class="activo" aria-current="page">CRUD Clientes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="portada" aria-labelledby="titulo">
+      <h1 id="titulo">Gestión de clientes</h1>
+      <p>Registra y actualiza los datos de los clientes de OficiosEC.</p>
+    </section>
+    <section aria-labelledby="titulo-listado">
+      <h2 id="titulo-listado">Listado de clientes</h2>
+      <div class="barra">
+        <div class="campo">
+          <label for="buscar">Buscar clientes</label>
+          <input id="buscar" type="search" placeholder="Nombre, correo, teléfono o sector">
+        </div>
+        <button class="destacado" id="nuevo" type="button" aria-controls="formulario" aria-expanded="false">Nuevo cliente</button>
+      </div>
+      <form id="formulario" class="form-grid tarjeta" aria-labelledby="titulo-formulario" novalidate hidden>
+        <h2 id="titulo-formulario" class="ancho-completo">Nuevo cliente</h2>
+        <div class="campo">
+          <label for="nombre">Nombres</label>
+          <input id="nombre" name="nombre" type="text" autocomplete="given-name" aria-describedby="error-nombre">
+          <small class="error" id="error-nombre" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="apellido">Apellidos</label>
+          <input id="apellido" name="apellido" type="text" autocomplete="family-name" aria-describedby="error-apellido">
+          <small class="error" id="error-apellido" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="correo">Correo electrónico</label>
+          <input id="correo" name="correo" type="email" autocomplete="email" aria-describedby="error-correo">
+          <small class="error" id="error-correo" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="telefono">Teléfono</label>
+          <input id="telefono" name="telefono" type="tel" autocomplete="tel" aria-describedby="error-telefono">
+          <small class="error" id="error-telefono" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="sector">Sector o barrio</label>
+          <input id="sector" name="sector" type="text" autocomplete="address-level3" aria-describedby="error-sector">
+          <small class="error" id="error-sector" aria-live="polite"></small>
+        </div>
+        <div class="campo">
+          <label for="fecha">Fecha de registro</label>
+          <input id="fecha" name="fecha" type="date" autocomplete="off" aria-describedby="error-fecha">
+          <small class="error" id="error-fecha" aria-live="polite"></small>
+        </div>
+        <div class="acciones ancho-completo">
+          <button type="submit">Guardar cliente</button>
+          <button class="secundario" id="cancelar" type="button">Cancelar</button>
+        </div>
+      </form>
+      <div class="tabla" tabindex="0" role="region" aria-label="Tabla de clientes">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Nombres</th>
+              <th scope="col">Apellidos</th>
+              <th scope="col">Correo</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Sector</th>
+              <th scope="col">Fecha</th>
+              <th scope="col">Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="registros"></tbody>
+        </table>
+      </div>
+      <p id="estado" role="status"></p>
+    </section>
+  </main>
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Ricardo Antonio Vera Moreira</span>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="author" content="Ricardo Antonio Vera Moreira">
+  <title>Nosotros | OficiosEC</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <style>
+    #preguntas { max-width: 52rem; }
+    .pregunta + .pregunta { margin-top: .65rem; }
+    .pregunta h3 { margin: 0; }
+    .pregunta button { display: flex; width: 100%; align-items: center; justify-content: space-between; gap: 1rem; text-align: left; }
+    .pregunta button[aria-expanded="true"] .indicador { transform: rotate(45deg); }
+    .respuesta { padding: .15rem 1rem; }
+  </style>
+  <script src="js/nosotros.js" defer></script>
+</head>
+<body class="oficiosec">
+  <header id="header">
+    <div class="barra-navegacion">
+      <a href="index.html" class="logo-marca">Oficios<span>EC</span></a>
+      <nav aria-label="Navegación principal">
+        <ul class="menu">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+          <li><a href="como-funciona.html">Cómo funciona</a></li>
+          <li><a href="galeria.html">Galería</a></li>
+          <li><a href="nosotros.html" class="activo" aria-current="page">Nosotros</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+          <li><a href="crudProfesionales.html">CRUD Profesionales</a></li>
+          <li><a href="crudServicios.html">CRUD Servicios</a></li>
+          <li><a href="crudSolicitudes.html">CRUD Solicitudes</a></li>
+          <li><a href="crudResenas.html">CRUD Reseñas</a></li>
+          <li><a href="crudCotizaciones.html">CRUD Cotizaciones</a></li>
+          <li><a href="crudClientes.html">CRUD Clientes</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="portada" aria-labelledby="titulo">
+      <p class="etiqueta">Sobre la plataforma</p>
+      <h1 id="titulo">Acercamos los oficios locales a tu comunidad</h1>
+      <p>OficiosEC reúne información sobre profesionales y servicios locales en un mismo lugar. La plataforma ayuda a las personas a encontrar un oficio según lo que necesitan y facilita que los profesionales den a conocer su trabajo.</p>
+    </section>
+    <div class="rejilla">
+      <section class="tarjeta">
+        <h2>Nuestra misión</h2>
+        <p>Facilitar el contacto entre clientes y profesionales de oficios como plomería, electricidad y carpintería.</p>
+      </section>
+      <section class="tarjeta">
+        <h2>Para quién es</h2>
+        <p>Para quienes buscan ayuda con un trabajo o reparación y para profesionales que quieren ofrecer sus servicios en su sector.</p>
+      </section>
+    </div>
+    <section id="preguntas" aria-labelledby="titulo-preguntas">
+      <h2 id="titulo-preguntas">Preguntas frecuentes</h2>
+      <article class="pregunta">
+        <h3><button type="button" id="pregunta-1" aria-expanded="false" aria-controls="respuesta-1">¿Cómo encuentro un oficio?<span class="indicador" aria-hidden="true">+</span></button></h3>
+        <div class="respuesta tarjeta" id="respuesta-1" aria-labelledby="pregunta-1" hidden><p>Entra al catálogo de servicios, elige una categoría y revisa los detalles del oficio que necesitas.</p></div>
+      </article>
+      <article class="pregunta">
+        <h3><button type="button" id="pregunta-2" aria-expanded="false" aria-controls="respuesta-2">¿Qué debo consultar antes de contratar?<span class="indicador" aria-hidden="true">+</span></button></h3>
+        <div class="respuesta tarjeta" id="respuesta-2" aria-labelledby="pregunta-2" hidden><p>Consulta la tarifa, la disponibilidad y qué incluye el servicio. Describe el trabajo para que el profesional pueda preparar una cotización.</p></div>
+      </article>
+      <article class="pregunta">
+        <h3><button type="button" id="pregunta-3" aria-expanded="false" aria-controls="respuesta-3">¿Qué puedo hacer en Gestión de clientes?<span class="indicador" aria-hidden="true">+</span></button></h3>
+        <div class="respuesta tarjeta" id="respuesta-3" aria-labelledby="pregunta-3" hidden><p>Puedes registrar, buscar, editar y eliminar clientes. Los registros se guardan en el navegador donde usas el módulo.</p></div>
+      </article>
+    </section>
+  </main>
+  <footer id="pie-pagina">
+    <div class="pie-contenido">
+      <span><strong>OficiosEC</strong> &mdash; Plataforma de Servicios de Oficios Locales (Grupo 3)</span>
+      <span>Autor del módulo: Ricardo Antonio Vera Moreira</span>
+    </div>
+  </footer>
+</body>
+</html>
